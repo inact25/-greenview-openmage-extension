@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * GreenView 3D Viewer Module Configuration
+ *
+ * @category   GreenView
+ * @package    GreenView_Viewer
+ * @author     Angga Pixa
+ * @copyright  Copyright (c) 2025 GreenView
+ */
+-->
+<config>
+    <modules>
+        <GreenView_Viewer>
+            <version>1.0.0</version>
+        </GreenView_Viewer>
+    </modules>
+
+    <global>
+        <!-- Models -->
+        <models>
+            <greenview_viewer>
+                <class>GreenView_Viewer_Model</class>
+                <resourceModel>greenview_viewer_resource</resourceModel>
+            </greenview_viewer>
+            <greenview_viewer_resource>
+                <class>GreenView_Viewer_Model_Resource</class>
+                <entities>
+                    <splat>
+                        <table>greenview_splats</table>
+                    </splat>
+                    <apilog>
+                        <table>greenview_api_logs</table>
+                    </apilog>
+                </entities>
+            </greenview_viewer_resource>
+        </models>
+
+        <!-- Blocks -->
+        <blocks>
+            <greenview_viewer>
+                <class>GreenView_Viewer_Block</class>
+            </greenview_viewer>
+        </blocks>
+
+        <!-- Helpers -->
+        <helpers>
+            <greenview_viewer>
+                <class>GreenView_Viewer_Helper</class>
+            </greenview_viewer>
+        </helpers>
+
+        <!-- Resources -->
+        <resources>
+            <greenview_viewer_setup>
+                <setup>
+                    <module>GreenView_Viewer</module>
+                    <class>Mage_Catalog_Model_Resource_Setup</class>
+                </setup>
+            </greenview_viewer_setup>
+        </resources>
+
+        <!-- Events -->
+        <events>
+            <catalog_product_collection_load_after>
+                <observers>
+                    <greenview_viewer_add_attributes>
+                        <type>singleton</type>
+                        <class>greenview_viewer/observer</class>
+                        <method>addGreenviewAttributesToCollection</method>
+                    </greenview_viewer_add_attributes>
+                </observers>
+            </catalog_product_collection_load_after>
+        </events>
+    </global>
+
+    <!-- Admin Configuration -->
+    <admin>
+        <routers>
+            <greenview_admin>
+                <use>admin</use>
+                <args>
+                    <module>GreenView_Viewer</module>
+                    <frontName>admin</frontName>
+                    <modules>
+                        <greenview_viewer before="Mage_Adminhtml">GreenView_Viewer_Adminhtml</greenview_viewer>
+                    </modules>
+                </args>
+            </greenview_admin>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <greenview_viewer before="Mage_Adminhtml">GreenView_Viewer_Adminhtml</greenview_viewer>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+
+    <adminhtml>
+        <!-- Admin Menu -->
+        <menu>
+            <greenview translate="title" module="greenview_viewer">
+                <title>GreenView</title>
+                <sort_order>70</sort_order>
+                <children>
+                    <welcome translate="title" module="greenview_viewer">
+                        <title>Welcome</title>
+                        <sort_order>5</sort_order>
+                        <action>adminhtml/greenview_viewer_welcome/index</action>
+                    </welcome>
+                    <builder translate="title" module="greenview_viewer">
+                        <title>Shortcode Builder</title>
+                        <sort_order>8</sort_order>
+                        <action>adminhtml/greenview_viewer_builder/index</action>
+                    </builder>
+                    <splats translate="title" module="greenview_viewer">
+                        <title>Manage Splats</title>
+                        <sort_order>10</sort_order>
+                        <action>adminhtml/greenview_viewer_splats/index</action>
+                    </splats>
+                    <sync translate="title" module="greenview_viewer">
+                        <title>Sync Splats</title>
+                        <sort_order>20</sort_order>
+                        <action>adminhtml/greenview_viewer_sync/index</action>
+                    </sync>
+                    <logs translate="title" module="greenview_viewer">
+                        <title>API Logs</title>
+                        <sort_order>30</sort_order>
+                        <action>adminhtml/greenview_viewer_logs/index</action>
+                    </logs>
+                    <settings translate="title" module="greenview_viewer">
+                        <title>Settings</title>
+                        <sort_order>40</sort_order>
+                        <action>adminhtml/system_config/edit/section/greenview_viewer</action>
+                    </settings>
+                </children>
+            </greenview>
+        </menu>
+
+        <!-- ACL Resources -->
+        <acl>
+            <resources>
+                <admin>
+                    <children>
+                        <system>
+                            <children>
+                                <config>
+                                    <children>
+                                        <greenview_viewer translate="title" module="greenview_viewer">
+                                            <title>GreenView 3D Viewer Settings</title>
+                                        </greenview_viewer>
+                                    </children>
+                                </config>
+                            </children>
+                        </system>
+                        <greenview translate="title" module="greenview_viewer">
+                            <title>GreenView</title>
+                            <sort_order>70</sort_order>
+                            <children>
+                                <welcome translate="title" module="greenview_viewer">
+                                    <title>Welcome</title>
+                                </welcome>
+                                <builder translate="title" module="greenview_viewer">
+                                    <title>Shortcode Builder</title>
+                                </builder>
+                                <splats translate="title" module="greenview_viewer">
+                                    <title>Manage Splats</title>
+                                </splats>
+                                <sync translate="title" module="greenview_viewer">
+                                    <title>Sync Splats</title>
+                                </sync>
+                                <logs translate="title" module="greenview_viewer">
+                                    <title>API Logs</title>
+                                </logs>
+                            </children>
+                        </greenview>
+                    </children>
+                </admin>
+            </resources>
+        </acl>
+
+        <!-- Layout Updates -->
+        <layout>
+            <updates>
+                <greenview_viewer>
+                    <file>greenview.xml</file>
+                </greenview_viewer>
+            </updates>
+        </layout>
+    </adminhtml>
+
+    <!-- Frontend Configuration -->
+    <frontend>
+        <layout>
+            <updates>
+                <greenview_viewer>
+                    <file>greenview.xml</file>
+                </greenview_viewer>
+            </updates>
+        </layout>
+    </frontend>
+
+    <!-- Default Configuration Values -->
+    <default>
+        <greenview_viewer>
+            <general>
+                <enabled>1</enabled>
+                <sandbox_mode>0</sandbox_mode>
+            </general>
+            <cache>
+                <cache_lifetime>86400</cache_lifetime>
+            </cache>
+        </greenview_viewer>
+    </default>
+</config>
